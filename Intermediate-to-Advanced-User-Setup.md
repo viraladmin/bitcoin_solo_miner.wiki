@@ -1,8 +1,8 @@
 A step by step guide to installing bitcoin solo miner with moderate computer experience.
 
-
 # Intermediate Users
-## Windows 10/11 Users Only:
+
+## Setting up WLS (Windows 10/11 Users Only):
 
 Start by opening a windows PowerShell as administrator
 
@@ -93,8 +93,7 @@ This will ensure you have an up to date Linux system.
 
 ---
 
-## Setting up a Bitcoin Node
-### Linux and WSL users
+## Setting up a Bitcoin Node (Linux and WSL users)
 
 Type each of the following four commands.
 
@@ -146,8 +145,7 @@ Be sure not to miss that the conf starts with a ~/ not a /
 
 ---
 
-## Setting up Bitcoin Balance ETL
-### Linux and WSL users
+## Setting up Bitcoin Balance ETL (Linux and WSL users)
 
 From a command prompt type the following:
 
