@@ -1,0 +1,295 @@
+A step by step guide to installing bitcoin solo miner with moderate computer experience.
+
+
+# Intermediate Users
+## Windows 10/11 Users Only:
+
+Start by opening a windows PowerShell as administrator
+
+To do this simply type "powershell" in a search
+Right click and select "run as administrator"
+
+Inside PowerShell type:
+
+```
+wsl --install
+```
+
+During the process your computer will likely require you to reboot. 
+
+Upon restarting it will open automatically and you will see a message similar to the following. 
+
+```
+Installing, this may take a few minutes...
+Please create a default UNIX user account.
+Enter new UNIX username: 
+```
+
+After typing in a username you will see something similar to:
+
+```
+Enter new UNIX password:
+Retype new UNIX password:
+```
+
+This is where you type the user password.
+
+This password is important for using any root based commands (called sudo commands) later in the setup.
+
+At this point you will be auto logged into your new linux virtual machine.
+
+In the future you will need to open a PowerShell as a user and type:
+
+```
+wsl
+```
+
+You should see a message similar to the following upon  logging in:
+
+```
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+Welcome to Ubuntu 24.04.2 LTS (GNU/Linux 5.15.167.4-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Sat Aug  9 13:31:37 MDT 2025
+
+  System load:  0.0                 Processes:             56
+  Usage of /:   8.2% of 1006.85GB   Users logged in:       2
+  Memory usage: 33%                 IPv4 address for eth0: 172.25.131.166
+  Swap usage:   1%
+
+ * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
+   just raised the bar for easy, resilient and secure K8s cluster deployment.
+
+   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
+
+This message is shown once a day. To disable it please create the
+/home/your_username/.hushlogin file.
+your_username@your_username:/mnt/c/Users/your_windows_user$
+```
+
+Then type:
+
+```
+cd ~
+```
+
+This is your linux users "home directory" where you will setup and install everything else.
+
+From here type: 
+
+```
+sudo apt update && sudo apt upgrade
+```
+
+You will have to type the password you created in the above steps after issuing this command. 
+
+This will ensure you have an up to date Linux system.
+
+---
+
+## Setting up a Bitcoin Node
+### Linux and WSL users
+
+Type each of the following four commands.
+
+```bash
+sudo apt update
+sudo apt install -y software-properties-common
+sudo add-apt-repository ppa:bitcoin/bitcoin
+sudo apt install -y bitcoind
+```
+
+This installs bitcoind as well as the bitcoin-cli tools.
+
+Next type 
+
+```bash
+mkdir ~/.bitcoin/
+nano ~/.bitcoin/bitcoin.conf
+```
+
+In the screen that opens paste the following information:
+
+```text
+dbcache=32768        # Use 32 GB RAM as cache
+maxmempool=1000      # Allow 1 GB mempool (optional but safe)
+par=8                # Use 8 threads for block validation
+disablewallet=1      # Skip wallet if not needed
+txindex=0            # Don't index all txs unless you're a block explorer
+prune=550            # Full prune mode
+
+server=1
+rpcuser=admin
+rpcpassword=password
+```
+
+You need to change the dbcache to be roughly 50% of what your system memory is.
+You need to change the admin to a rpccuser of your own selection.
+You need to change the rpcpassword to a password only you know.
+
+Press CTRL+O to save the file
+Press CTRL+X to exit
+
+After you are back to the command line prompt type:
+
+```
+bitcoind -daemon -conf=~/.bitcoin/bitcoin.conf
+```
+
+Be sure not to miss that the conf starts with a ~/ not a /
+
+---
+
+## Setting up Bitcoin Balance ETL
+### Linux and WSL users
+
+From a command prompt type the following:
+
+```bash
+sudo apt update
+sudo apt install -y postgresql postgresql-contrib
+sudo service postgresql start
+```
+
+Follow any onscreen instructions during this process if there are any.
+
+Next type:
+
+```bash 
+sudo -u postgres psql
+```
+
+You should now be inside postgres terminal.
+
+Type each of the following commands one by one:
+
+```sql
+CREATE USER myuser WITH PASSWORD 'mypassword';
+ALTER USER myuser CREATEDB CREATEROLE;
+CREATE DATABASE myuser OWNER myuser;
+\q
+```
+
+change "myuser" and "mypassword" to your own linux username with a custom password just for postgres in all above commands.
+
+From the command line type exit and you should be back in your user account.
+
+Next type 
+
+```bash
+psql
+```
+
+To log into postgres as your user. Then type:
+
+```sql 
+CREATE DATABASE btc_wallets;
+\q
+```
+
+From your command promt type 
+
+```bash
+mkdir bitcoin_balance_etl
+cd bitcoin_balance_etl
+wget https://github.com/viraladmin/bitcoin_balance_etl/releases/download/v0.1.2/linux_bitcoin_balance_etl.zip
+unzip linux_bitcoin_balance_etl.zip
+```
+
+If the unzip command does not work you may need to install unzip using the following command:
+
+```bash
+sudo apt update
+sudo apt install -y unzip
+```
+
+Next type:
+
+```bash
+nano .env
+```
+
+You should see the following file:
+
+```text
+# Your postgres database username,
+# passwords, port and database in
+# URL format:
+DATABASE_URL="postgres://user:password@localhost:5432/wallet_balances"
+
+# Your bitcoin start command
+BITCOIN_START_CMD="bitcoind -daemon -conf=/path/to/bitcoin.conf"
+
+# Path to bitcoin node
+BITCOIN_PATH="/home/user/.bitcoin"
+
+# How often in hours to update the
+# database (24 recommended)
+LOOPTIME="24"
+```
+
+Channe the DATABASE_URL the username and password you created during the postgres setup.  
+Change the `wallet_balances` to `btc_wallets`
+Change BITCOIN_PATH to your linux account username
+
+They press CTRL+O and CTRL+X to save and exit.
+
+After this has ben completed type the following series of commands:
+
+```bash
+sudo mkdir /etc/bitcoin_balance_etl
+sudo mv ./.env /etc/bitcoin_balance_etl
+sudo mv ./bitcoin_balance_etl /usr/local/bin/
+sudo mv ./balance_api /usr/local/bin/
+```
+
+The last step in the setting up the Bitcoin Balance ETL is setting it up as a service. Type:
+
+```bash
+sudo nano /etc/systemd/system/bitcoin_balance_etl.service
+```
+
+Paste the following:
+
+```text
+[Unit]
+Description=Bitcoin Balance ETL Service
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/bitcoin_balance_etl --unsafe
+Restart=always
+RestartSec=3
+User=YourUserName
+WorkingDirectory=/etc/bitcoin_balance_etl
+StandardOutput=append:/var/log/bitcoin_balance_etl.log
+StandardError=append:/var/log/bitcoin_balance_etl.err.log
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Change the YourUserName to your linux account user.
+
+Press CTRL+O and CTRL+X to save and exit.
+
+Then type:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable bitcoin_balance_etl
+sudo systemctl start bitcoin_balance_etl
+sudo systemctl status bitcoin_balance_etl
+```
+
+You Bitcoin Balance ETL should now be fully operational. 
+
+---
+
+/// unfinished more coming soon
