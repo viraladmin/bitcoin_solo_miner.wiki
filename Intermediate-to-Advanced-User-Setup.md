@@ -380,7 +380,16 @@ As a last step type this final sudo command
 sudo mv ./.env /etc/bitcoin_mass_address_generator
 ```
 
-Your Bitcoin Mass Wallet Generator should now be fully operational.  
+Now Bitcoin Mass Wallet Generator should now be fully operational.  
 
+The next step is to generate your wallet addresses. To do this type the following command:
+
+```bash
+./bitcoin_mass_address_generator generate
+```
+
+You should now be set and ready for the final stage of the install.
+
+---
 
 /// unfinished more coming soon
