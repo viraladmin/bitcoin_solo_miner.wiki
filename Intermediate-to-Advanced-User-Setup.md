@@ -403,8 +403,37 @@ __Windows users should not use WSL for this part of the install. Linux users can
 
 ## Install Bitcoin Solo Miner (Windows Users)
 
-Download https://github.com/viraladmin/bitcoin_solo_miner/releases/download/v0.1.2/windows_64_bitcoin_solo_miner.zip
+Download https://github.com/viraladmin/bitcoin_solo_miner/releases/download/v0.1.2/windows_64_bitcoin_solo_miner.zip to your Downloads folder.
 
+Open your downloads folder and create a new folder called "Solo Miner".
 
+Copy the `windows_64_bitcoin_solo_miner.zip` and the `addresses.txt` file into the `Solo Miner` folder.
+
+Extract the zip file to the `Solo Miner` folder.
+
+Right click the .env file and chose `open` and select `notepad` to open the file.
+
+You should see a file that looks like the following:
+
+```text
+RPC_URL="http://127.0.0.1:8332"
+RPC_USER="admin"
+RPC_PASS="pass"
+PAYOUT_ADDRESSES="addresses.txt"
+STRINGS_FILE="strings.txt"
+NUM_TASKS=20
+```
+
+Change the `RPC_USER` to the user you set in your bitcoin configuration file during the Bitcoin Node setup.  
+
+Change the `RPC_PASS` to the password you set in your bitcoin configuration file during the Bitcoin Node setup.
+
+Save the file and exit nodepad.
+
+Now you should be able to run the bitcoin_solo_miner.exe file. 
+
+A terminal will open that you should keep open while mining. 
+
+You can increase or decrease NUM_TASKS based on CPU usage for your own personal preferences.
 
 /// unfinished more coming soon
