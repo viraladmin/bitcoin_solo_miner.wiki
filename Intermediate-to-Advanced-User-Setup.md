@@ -386,10 +386,25 @@ The next step is to generate your wallet addresses. To do this type the followin
 
 ```bash
 ./bitcoin_mass_address_generator generate
+./bitcoin_mass_address_generator write_file addresses addresses.txt 2000
+```
+
+Windows users should type the following command changing `Your_Windows_User` to your actual windows user account name.
+
+```Windows
+mv addresses.txt /mnt/c/Users/Your_Windows_User/Downloads/
 ```
 
 You should now be set and ready for the final stage of the install.
 
+__Windows users should not use WSL for this part of the install. Linux users can skip past this section to the Linux instructions.__
+
 ---
+
+## Install Bitcoin Solo Miner (windows Users)
+
+Download https://github.com/viraladmin/bitcoin_solo_miner/releases/download/v0.1.2/windows_64_bitcoin_solo_miner.zip
+
+
 
 /// unfinished more coming soon
