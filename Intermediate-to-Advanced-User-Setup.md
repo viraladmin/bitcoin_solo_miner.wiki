@@ -401,7 +401,7 @@ __Windows users should not use WSL for this part of the install. Linux users can
 
 ---
 
-## Install Bitcoin Solo Miner (windows Users)
+## Install Bitcoin Solo Miner (Windows Users)
 
 Download https://github.com/viraladmin/bitcoin_solo_miner/releases/download/v0.1.2/windows_64_bitcoin_solo_miner.zip
 
