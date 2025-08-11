@@ -336,8 +336,10 @@ You should see the following file:
 # PostgreSQL connection string
 DATABASE_URL="postgres://user:pass@localhost:5432/wallet_addresses"
 
-# PostgreSQL connection string for [Bitcoin Balance ETL](https://github.com/viraladmin/bitcoin_balance_etl)
-DATABASE_URL2="postgres://user:pass@localhost:5432/btc_wallets"
+# PostgreSQL connection string for Bitcoin Balance ETL
+# Leave empty if not installed.
+# DATABASE_URL2="postgres://user:pass@localhost:5432/btc_wallets"
+DATABASE_URL2=""
 
 # Path for to bip39 wordlist
 WORDLIST="/etc/bitcoin_mass_address_generator/bip39/wordlist.txt"
@@ -356,10 +358,12 @@ SEEDS=1000000
 ADDRESSES=4000000
 
 # How often to flush to DB (e.g. 2 = write every 2 seeds)
-WRITES=1
+WRITES=2
 ```
 
-In this file change the user and apss in both `DATABASE_URL` and `DATABASE_URL2` to match your own username and password that you have setup for your postgres as defined in earlier steps.
+First add a # in front on the `DATABASE_URL2=""` and remove # from the line about. 
+
+Then change the user and apss in both `DATABASE_URL` and `DATABASE_URL2` to match your own username and password that you have setup for your postgres as defined in earlier steps.
 
 Next change `TYPES` to only contain `segwit_native`
 
