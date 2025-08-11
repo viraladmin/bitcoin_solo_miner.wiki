@@ -361,10 +361,16 @@ WRITES=1
 
 In this file change the user and apss in both `DATABASE_URL` and `DATABASE_URL2` to match your own username and password that you have setup for your postgres as defined in earlier steps.
 
+Next change `TYPES` to only contain `segwit_native`
+
+Then change `seeds` to 1
+
+Finally change `ADDRESSES` to 2000
+
 then press `CTRL+O` to save  
 and `CTRL+X` to exit
 
-Finally type this final sudo command
+As a last step type this final sudo command
 
 ```text
 sudo mv ./.env /etc/bitcoin_mass_address_generator
