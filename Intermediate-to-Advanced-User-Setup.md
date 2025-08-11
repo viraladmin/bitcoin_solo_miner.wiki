@@ -430,10 +430,10 @@ Change the `RPC_PASS` to the password you set in your bitcoin configuration file
 
 Save the file and exit nodepad.
 
-Now you should be able to run the bitcoin_solo_miner.exe file. 
+Now you should be able to run the `bitcoin_solo_miner.exe` file. 
 
 A terminal will open that you should keep open while mining. 
 
-You can increase or decrease NUM_TASKS based on CPU usage for your own personal preferences.
+You can increase or decrease `NUM_TASKS` based on CPU usage for your own personal preferences.
 
 /// unfinished more coming soon
